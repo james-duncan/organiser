@@ -3,33 +3,34 @@
 ## App Navigation
 
 - **Bottom Navigation Bar** with 4 tabs:
-  1. Tasks
+  1. Items (unified task/event list)
   2. Calendar
   3. Timer
   4. Settings
 
 ## Views
 
-### Tasks View
-- TaskList: Scrollable list of tasks
-- TaskItem: Individual task card with checkbox, title, priority badge, due date
-- TaskForm: Modal form for create/edit task
-- FilterBar: Filter by status, priority, tags
-- SearchBar: Search tasks by title
+### Items View (Unified Tasks/Events)
+- ItemList: Scrollable list of items with type indicators
+- ItemCard: Individual item card with checkbox, title, type icon, priority badge, time/date
+- ItemForm: Modal form for create/edit (toggle between task/event fields)
+- FilterBar: Filter by type, status, priority, tags
+- SearchBar: Search items by title
+- ItemTree: Expandable tree view for nested subtasks
 
 ### Calendar View
 - CalendarHeader: Month/year selector, view switcher (month/week/day)
-- MonthGrid: Calendar month view with event dots
+- MonthGrid: Calendar month view with item dots
 - WeekGrid: Time-slot grid for week view
 - DayView: Detailed day schedule
-- EventCard: Event preview card
-- EventForm: Modal for create/edit event
+- ItemCard: Item preview card
+- ItemForm: Modal for create/edit event
 
 ### Timer View
 - PomodoroTimer: Circular timer display with start/pause/reset
 - TimerControls: Work/short break/long break mode buttons
 - SessionHistory: List of completed sessions
-- TaskSelector: Optional task association dropdown
+- ItemSelector: Optional item association dropdown
 
 ### Settings View
 - SettingsList: Grouped settings items
@@ -43,5 +44,7 @@
 - Input: Text, date, time inputs
 - Modal: Reusable modal wrapper
 - Badge: Priority/status badges
+- TypeBadge: Task/event type indicator
 - FAB: Floating action button for create actions
 - EmptyState: Shown when lists are empty
+- TreeView: Expandable nested item display

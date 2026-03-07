@@ -7,14 +7,17 @@ All data stored locally using IndexedDB for offline-first capability.
 ## Repository Interface
 
 ```typescript
-interface ITaskRepository {
-  getAll(): Promise<Task[]>;
-  getById(id: string): Promise<Task | undefined>;
-  create(task: Omit<Task, 'id'>): Promise<Task>;
-  update(id: string, task: Partial<Task>): Promise<Task>;
+interface IItemRepository {
+  getAll(): Promise<Item[]>;
+  getById(id: string): Promise<Item | undefined>;
+  create(item: Omit<Item, 'id'>): Promise<Item>;
+  update(id: string, item: Partial<Item>): Promise<Item>;
   delete(id: string): Promise<void>;
-  getByStatus(status: TaskStatus): Promise<Task[]>;
-  getByPriority(priority: Priority): Promise<Task[]>;
+  getByType(type: ItemType): Promise<Item[]>;
+  getByStatus(status: ItemStatus): Promise<Item[]>;
+  getByPriority(priority: Priority): Promise<Item[]>;
+  getByParentId(parentId: string): Promise<Item[]>;  // Get subtasks
+  getRootItems(): Promise<Item[]>;  // Items without parent
 }
 ```
 
@@ -22,8 +25,7 @@ interface ITaskRepository {
 
 ```typescript
 interface OrganiserDB {
-  tasks: Task;
-  events: Event;
+  items: Item;
   timeEntries: TimeEntry;
   pomodoroSessions: PomodoroSession;
   tags: Tag;
@@ -40,7 +42,7 @@ Repository pattern allows swapping local implementation:
 └────────┬────────┘
          │
     ┌────▼────┐
-    │ ITaskRepo│  ← Interface
+    │ IItemRepo│  ← Interface
     └────┬────┘
          │
     ┌────┴────┐
